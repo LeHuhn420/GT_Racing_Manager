@@ -4,104 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GT Racing Manager</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d12'/%3E%3Cpath d='M6 22h20l-2-6h-6l-3-4H9z' fill='%23ffb000'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b0d12'/%3E%3Crect x='1' y='3' width='6' height='2' fill='%23ffb000'/%3E%3Crect x='3' y='2' width='3' height='1' fill='%23ffb000'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%23e9edf3'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23e9edf3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="start">
-    <!-- Hintergrund: Glow + Perspektiv-Gitter -->
-    <div class="start__glow" aria-hidden="true"></div>
-    <div class="start__floor" aria-hidden="true"></div>
+  <!-- Pixel-Landschaft mit Rennstrecke (wird in js/main.js gezeichnet) -->
+  <canvas id="scene" aria-hidden="true"></canvas>
 
-    <main class="start__inner">
-      <!-- Titel + Menü -->
-      <section class="menu-panel">
-        <h1 class="title">
-          <span class="title__mark">GT</span>
-          <span class="title__text">Racing<br><strong>Manager</strong></span>
-        </h1>
-        <p class="tagline">Dein Team. Deine Technik. Dein Rennen.</p>
+  <main class="start">
+    <div class="card">
+      <h1 class="title">
+        <span class="sr-only">GT Racing Manager</span>
+        <span class="title__row" aria-hidden="true">
+          <span class="title__badge"><span class="ptext" data-text="GT" data-size="2"></span></span>
+          <span class="ptext" data-text="RACING" data-size="2"></span>
+        </span>
+        <span class="title__row" aria-hidden="true">
+          <span class="ptext title__accent" data-text="MANAGER" data-size="2"></span>
+        </span>
+      </h1>
 
-        <nav class="menu" aria-label="Hauptmenü">
-          <button type="button" class="menu__btn menu__btn--primary" data-action="new">
-            <span class="menu__label">Neues Spiel</span>
-            <span class="menu__sub">Team gründen &amp; erstes Auto aufbauen</span>
-          </button>
-          <button type="button" class="menu__btn" data-action="continue" id="btn-continue">
-            <span class="menu__label">Fortsetzen</span>
-            <span class="menu__sub" id="continue-sub">Kein Spielstand vorhanden</span>
-          </button>
-          <button type="button" class="menu__btn" data-action="settings">
-            <span class="menu__label">Einstellungen</span>
-            <span class="menu__sub">Sound, Einheiten, Sprache</span>
-          </button>
-        </nav>
-      </section>
+      <nav class="menu" aria-label="Hauptmenü">
+        <button type="button" class="menu__btn" data-action="new" aria-label="Neues Spiel">
+          <span class="ptext menu__arrow" data-text=">" aria-hidden="true"></span>
+          <span class="ptext" data-text="NEUES SPIEL" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="menu__btn" data-action="continue" id="btn-continue" aria-label="Fortsetzen">
+          <span class="ptext menu__arrow" data-text=">" aria-hidden="true"></span>
+          <span class="ptext" data-text="FORTSETZEN" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="menu__btn" data-action="settings" aria-label="Einstellungen">
+          <span class="ptext menu__arrow" data-text=">" aria-hidden="true"></span>
+          <span class="ptext" data-text="EINSTELLUNGEN" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </div>
+  </main>
 
-      <!-- Auto -->
-      <div class="showcase" aria-hidden="true">
-        <div class="speedlines">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <svg class="car" viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffc533"/>
-              <stop offset="1" stop-color="#e08a00"/>
-            </linearGradient>
-            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#2b3a55"/>
-              <stop offset="1" stop-color="#0d1320"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="320" cy="190" rx="270" ry="12" fill="#000" opacity=".45"/>
-          <!-- Heckflügel -->
-          <path d="M60 104 L66 74 L74 74 L70 104 Z" fill="#1a1d24"/>
-          <path d="M100 102 L104 74 L112 74 L110 102 Z" fill="#1a1d24"/>
-          <path d="M28 66 L132 62 L130 76 L30 80 Z" fill="#1a1d24"/>
-          <path d="M28 66 L22 82 L32 80 Z" fill="#ffb000"/>
-          <!-- Karosserie -->
-          <path d="M40 158 L38 124 Q42 110 70 106 L150 100 Q220 68 300 64 Q362 64 424 98 L540 106 Q592 112 606 132 L608 152 Q604 160 590 160 L40 160 Z" fill="url(#body)"/>
-          <path d="M182 100 Q236 74 300 72 Q356 72 404 100 Z" fill="url(#glass)"/>
-          <path d="M300 72 L296 100" stroke="#e8a000" stroke-width="5"/>
-          <!-- Lackierung -->
-          <path d="M40 146 L606 142 L607 160 L40 160 Z" fill="#0b0d12" opacity=".9"/>
-          <path d="M372 100 L408 101 L346 146 L304 146 Z" fill="#0b0d12" opacity=".9"/>
-          <path d="M420 102 L438 103 L380 145 L360 145 Z" fill="#0b0d12" opacity=".9"/>
-          <path d="M440 100 L600 120" stroke="#0b0d12" stroke-width="3" opacity=".5"/>
-          <rect x="214" y="108" width="48" height="30" rx="5" fill="#f4f4f4"/>
-          <text x="238" y="131" text-anchor="middle" font-family="Bahnschrift, Arial Narrow, sans-serif" font-weight="700" font-size="22" font-style="italic" fill="#0b0d12">07</text>
-          <!-- Splitter & Diffusor -->
-          <path d="M560 158 L620 158 L616 166 L556 166 Z" fill="#1a1d24"/>
-          <path d="M36 158 L90 158 L86 168 L40 168 Z" fill="#1a1d24"/>
-          <!-- Räder -->
-          <circle cx="150" cy="158" r="40" fill="#0b0d12"/>
-          <circle cx="498" cy="158" r="40" fill="#0b0d12"/>
-          <g class="wheel" style="transform-origin:150px 158px">
-            <circle cx="150" cy="158" r="33" fill="#15181f" stroke="#2c313c" stroke-width="4"/>
-            <circle cx="150" cy="158" r="20" fill="#9aa3b2"/>
-            <path d="M150 140 V176 M132 158 H168 M137 145 L163 171 M163 145 L137 171" stroke="#3a404c" stroke-width="4"/>
-            <circle cx="150" cy="158" r="5" fill="#ffb000"/>
-          </g>
-          <g class="wheel" style="transform-origin:498px 158px">
-            <circle cx="498" cy="158" r="33" fill="#15181f" stroke="#2c313c" stroke-width="4"/>
-            <circle cx="498" cy="158" r="20" fill="#9aa3b2"/>
-            <path d="M498 140 V176 M480 158 H516 M485 145 L511 171 M511 145 L485 171" stroke="#3a404c" stroke-width="4"/>
-            <circle cx="498" cy="158" r="5" fill="#ffb000"/>
-          </g>
-          <!-- Lichter -->
-          <path d="M566 112 L598 120 L600 128 L562 120 Z" fill="#e8f6ff"/>
-          <path d="M38 118 L50 114 L50 122 L38 126 Z" fill="#ff3b3b"/>
-        </svg>
-      </div>
-    </main>
+  <div class="version" aria-label="Version 0.1">
+    <span class="ptext" data-text="V0.1" aria-hidden="true"></span>
+  </div>
 
-    <footer class="start__footer">
-      <span>v0.1 · Early Access</span>
-      <span class="hint"><kbd>↑</kbd><kbd>↓</kbd> Auswählen · <kbd>Enter</kbd> Bestätigen</span>
-    </footer>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="ptext" id="toast-pixel" aria-hidden="true"></span>
+    <span class="sr-only" id="toast-text"></span>
   </div>
 
   <script src="js/main.js"></script>

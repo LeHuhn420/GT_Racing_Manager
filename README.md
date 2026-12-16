@@ -6,7 +6,7 @@ Bremsen und Elektronik – und triffst live im Rennen die strategischen Entschei
 
 ## Projektstand
 
-- [x] Startbildschirm / Hauptmenü (`index.html`)
+- [x] Startbildschirm / Hauptmenü (`index.html`) im Pixel-Art-Stil
 - [ ] Neues Spiel: Team gründen
 - [ ] Garage / Werkstatt (Upgrade-System)
 - [ ] Rennen
@@ -28,5 +28,5 @@ Dann im Browser `http://localhost:5500` öffnen.
 ```
 index.html      Startbildschirm (Hauptmenü)
 css/style.css   Styles des Startbildschirms
-js/main.js      Menülogik und Tastatursteuerung
+js/main.js      Pixel-Landschaft (Canvas), Pixel-Schrift, Menülogik
 ```
